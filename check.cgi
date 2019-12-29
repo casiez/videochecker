@@ -217,7 +217,7 @@ if fileitem.filename:
        mess_extension = "<font color=#BBBBBB> video file must use the <b> MPEG-4 format (.mp4)</b> ..... NOT CHECKED  </font> "
        mess_duration = "<font color=#BBBBBB> video duration must not exceed <b> " + str(checker_config['duration']) + " seconds </b> ........ NOT CHECKED </font>" 
        mess_resolution = "<font color=#BBBBBB> video resolution must be at <b> " + str(checker_config['height']) + "p (" + str(checker_config['width']) + "x" + str(checker_config['height']) + ") </b> ...... NOT CHECKED </font>"
-       mess_codec = "<font color=#BBBBBB> video should use the <b> " + checker_config['codec']  + "</b> codec  ................. NOT CHECKED </font>"
+       mess_codec = "<font color=#BBBBBB> video must use the <b> " + checker_config['codec']  + "</b> codec  ................. NOT CHECKED </font>"
 
        end_message = "<b><font color=\"red\">  Video format not recognized. We were not able to analyze the file. <br> Please submit a video file that complies to the technical requirements and check again. </font></b><ul>"
         
@@ -272,7 +272,7 @@ if fileitem.filename:
            res_resolution = ""
        else:
            mess_resolution =  "video resolution must be at <b>" + str(checker_config['height']) + "p (" + str(checker_config['width']) + "x" + str(checker_config['height']) + ")</b> ......... " + "<span style=\"background-color: #FFA898\"><b><font color=#7A0000>Wrong resolution </font></b> </span>"
-           res_resolution =  "<li><b><font color=\"red\"> Your video has the wrong resolution (" + str(checker_config['width']) + "x" + str(checker_config['height']) + " required) and will be rejected. You must change the video resolution to " + str(checker_config['width']) + "x" + str(checker_config['height']) + ", and check the resized version again (9:16 aspect ratio recommended).</font></b></li>"
+           res_resolution =  "<li><b><font color=\"red\"> Your video has the wrong resolution (" + str(checker_config['width']) + "x" + str(checker_config['height']) + " required) and will be rejected. You must change the video resolution to " + str(checker_config['width']) + "x" + str(checker_config['height']) + ", and check the resized version again (9:16 aspect ratio required).</font></b></li>"
            end_message = "<b><font color=\"red\"> We identified some problems with your video:</font></b> <ul>"
            button = button_back
 
