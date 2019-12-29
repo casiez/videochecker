@@ -1,0 +1,71 @@
+<html>
+
+<head> 
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<!-- CHI style CSS -->
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/bootstrap-theme.min.css">
+<link rel="stylesheet" type="text/css" href="css/mystyle.css">
+
+</head>
+
+<body>
+
+<title>CHI 2020 video checker</title>
+
+<div class="padder">
+
+<h1>Video Previews Checker </h1>
+
+Welcome to the CHI 2020 Video Previews Checker. This tool is here to help you verify the compliance of your video with the CHI 2020 Video Previews technical requirements.
+<br>
+<br>
+
+<h2> CHI 2020 Technical requirements </h2>
+<ul>
+<li> video file size must not exceed <b>20 MB</b></li>
+<li> video file must use the <b> MPEG-4 format (.mp4)</b> with the <b> H.264 </b> codec </li>
+<li> video duration must not exceed <b> 30 seconds </b> </li>
+<li> video resolution must be at least <b>1920x1080</b> (1080p) (16:9 aspect ratio recommended)</li>
+</ul>
+<br>
+For more detailes check the <a href="https://chi2020.acm.org/technical-requirements-and-guidelines-for-videos-at-chi/">Technical Requirements for Videos at CHI</a>.
+
+For the content requirements, please check the <a href="https://chi2020.acm.org/video-previews/">Video Previews Instructions</a>.
+<br>
+<br>
+<br>
+
+<h2> Check your file </h2>
+
+<form enctype="multipart/form-data" action="check.cgi" method="post">
+<input id="uploadFile" placeholder="no file chosen" />
+<input name="checker_config" type="hidden" value="videopreviews" />
+<div class="fileUpload btn btn-primary">
+    <span>Choose file...</span> <input id="uploadbutton" type="file" name="file" class="upload" />
+</div>
+<input id="checkbutton" class="btn btn-primary " type="submit" value="Upload" disabled='disabled'>
+</form>
+
+<br>
+<br>
+<br>
+
+<i> If you have any question, please contact us at <a href="mailto:videopreviews@chi2020.acm.org?Subject=CHI Video Previews Checker">videopreviews@chi2019.acm.org</a> </i>.
+
+<hr>
+<copyright> <a href="http://afihm.org/"> <img src="http://afihm.org/img/afihm.png" alt="AFIHM" height="30"> </a> </copyright>
+<br>
+<copyright> Proudly sponsored by AFIHM, the Francophone Human-Computer Interaction Association </copyright>
+<p align="right"><font color=#BBBBBB size=1><i>Website design and development: Fanny Chevalier, Stéphane Huot &amp; Catherine Letondal, 2015-2017</i></font></p>
+
+</div>
+
+<script type='text/javascript'>
+  document.getElementById("uploadbutton").onchange = function () {
+     document.getElementById("uploadFile").value = this.value.replace("C:\\fakepath\\","");
+     document.getElementById("checkbutton").disabled = '';
+};
+</script>
+
+</body></html>

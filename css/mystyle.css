@@ -1,0 +1,70 @@
+
+
+.fileUpload {
+	position: relative;
+	overflow: hidden;
+	margin: 10px;
+}
+
+.fileUpload input.upload {
+	position: absolute;
+	top: 0;
+	right: 0;
+	margin: 0;
+	padding: 0;
+	font-size: 20px;
+	cursor: pointer;
+	opacity: 0;
+	filter: alpha(opacity=0);
+}
+
+
+.padder {
+    position: relative;
+    margin: 30px;
+}
+
+
+copyright {
+    font-size: 15px;
+    padding: 50px;
+    
+}
+
+
+h1 {
+    font-size: 25px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+body {
+    font-family: "Lucida Sans Typewriter", "Lucida Console", Monaco, "Bitstream Vera Sans Mono", monospace;
+}
+
+
+.progress { 
+    position:relative; 
+    width:320px; 
+    border: 1px solid #ddd; 
+    padding: 1px; 
+    border-radius: 3px; }
+
+.bar { 
+    background-color: #BBBBBB; 
+    width:0%; 
+    height:20px; 
+    border-radius: 3px; 
+}
+
+
+.percent { 
+    position:absolute; 
+    display:inline-block; 
+    top:3px; 
+    left:48%; 
+}
+
+
