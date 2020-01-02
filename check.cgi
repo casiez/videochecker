@@ -1,7 +1,7 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 import cgi, os, sys, re, subprocess
-from ConfigParser import SafeConfigParser, Error
-import cgitb; cgitb.enable()
+from configparser import ConfigParser, Error
+#import cgitb; cgitb.enable()
 
 os.environ['PATH'] += os.pathsep + '/usr/local/bin'
 
@@ -24,7 +24,7 @@ pattern = re.compile(r'Stream.*Video.*([0-9]{4,})x([0-9]{3,})')
 config = form.getvalue('checker_config')
 checker_config = {}
 def read_checker_config():
-    configparser = SafeConfigParser()
+    configparser = ConfigParser()
     try:
         configparser.read('videochecker.ini')
         checker_config['codec'] = configparser.get(config, 'codec') 
@@ -43,7 +43,7 @@ def read_checker_config():
         else:
             checker_config['ratio'] = 9.0 / 16.0
     except Error as e:
-        print >> sys.stderr, "error during videochecker.ini parsing: " + str(e)
+        print("error during videochecker.ini parsing: " + str(e), file=sys.stderr)
         raise
 
 ## get video width
@@ -52,9 +52,9 @@ def get_width(pathtovideo):
                          stdout=subprocess.PIPE,
                          stderr=subprocess.PIPE)
     stdout, stderr = p.communicate()
-    match = pattern.search(stderr)
+    match = pattern.search(stderr.decode('utf-8'))
     if match:
-        x, y = map(int, match.groups()[0:2])
+        x, y = list(map(int, match.groups()[0:2]))
     else:
         x = y = 0
     return x
@@ -66,9 +66,9 @@ def get_height(pathtovideo):
                          stdout=subprocess.PIPE,
                          stderr=subprocess.PIPE)
     stdout, stderr = p.communicate()
-    match = pattern.search(stderr)
+    match = pattern.search(stderr.decode('utf-8'))
     if match:
-        x, y = map(int, match.groups()[0:2])
+        x, y = list(map(int, match.groups()[0:2]))
     else:
         x = y = 0
     return y
@@ -77,7 +77,7 @@ def get_height(pathtovideo):
 def get_duration(filename):
   result = subprocess.Popen(["ffprobe", filename],
   stdout = subprocess.PIPE, stderr = subprocess.STDOUT)
-  s = [x for x in result.stdout.readlines() if "Duration" in x]
+  s = [x for x in result.stdout.readlines() if b"Duration" in x]
   return (s[0])[18:20]
 
 
@@ -85,7 +85,7 @@ def get_duration(filename):
 def get_codec(filename):
   result = subprocess.Popen(["ffprobe", filename],
   stdout = subprocess.PIPE, stderr = subprocess.STDOUT)
-  s = [x for x in result.stdout.readlines() if "Video:" in x]
+  s = [x for x in result.stdout.readlines() if b"Video:" in x]
   return (s[0])[29:33]
 
 
@@ -125,7 +125,7 @@ def check_dimensions(filename):
                 height_ok = width_ok = False
 
     except Error as e:
-        print >> sys.stderr, "error in videochecker.ini width or height option parsing: " + str(e)
+        print("error in videochecker.ini width or height option parsing: " + str(e), file=sys.stderr)
         raise
 
     return width_ok and height_ok
@@ -135,7 +135,7 @@ def check_dimensions(filename):
 codec = ""
 def check_codec(filename):
     c = get_codec(filename)
-    if not checker_config['codec'] in c:
+    if not checker_config['codec'] in c.decode('utf-8'):
         return False
     return True
 
@@ -157,7 +157,7 @@ def check_extension(filename):
 
 ## check size, optional
 def check_size(filename):
-    if not checker_config.has_key('size'):
+    if 'size' not in checker_config:
         return True
     size = os.path.getsize(filename);
     if size < checker_config['size']:
@@ -230,12 +230,12 @@ if fileitem.filename:
        codec = get_codec('./uploads/' + fn)
 
        # Check Size
-       if checker_config.has_key('size') and check_size('./uploads/' + fn):
+       if 'size' in checker_config and check_size('./uploads/' + fn):
            #video_size = os.path.getsize('./uploads/' + fn);
            #mess_size = "video file size must not exceed <b> " + checker_config['size_text'] + " (current = " + str(video_size) +")</b> ............... " + ok
            mess_size = "video file size must not exceed <b> " + checker_config['size_text'] + "</b> ............... " + ok
            res_size = ""
-       elif not checker_config.has_key('size'):
+       elif 'size' not in checker_config:
            mess_size = "size " + ok
            res_size = ""
        else:
@@ -290,7 +290,7 @@ if fileitem.filename:
        try:
            os.remove('./uploads/' + fn)
        except OSError as e:
-           print >> sys.stderr, "problem removing ", './uploads/' + fn, str(e)
+           print("problem removing ", './uploads/' + fn, str(e), file=sys.stderr)
            
 else:
     message_upload = 'No file was uploaded'
@@ -303,7 +303,7 @@ else:
 
 
 
-print """\
+print("""\
 Content-Type: text/html\n
 <html>
 
@@ -325,11 +325,11 @@ Content-Type: text/html\n
 
 
 <div class="padder">
-"""% (checker_config['year'],)
+"""% (checker_config['year'],))
 
 #If the file was uploaded
 if fileitem.filename:
-    print """\
+    print("""\
 <h1> Video Checker </h1>
 
 <p>%s. Below is the report of the analysis.
@@ -363,11 +363,11 @@ if fileitem.filename:
 <copyright> <a href="http://afihm.org/"> <img src="http://afihm.org/img/afihm.png" alt="AFIHM" height="30"> </a> </copyright>
 <br>
 <copyright> Proudly sponsored by <a href="http://afihm.org/"> AFIHM</a>, the Francophone Human-Computer Interaction Association </copyright>
-<p align="right"><font color=#BBBBBB size=1><i>Website design and development: Fanny Chevalier, Stephane Huot &amp; Catherine Letondal 2015-2016</i></font></p>
+<p align="right"><font color=#BBBBBB size=1><i>Website design and development: <a href="http://fannychevalier.net/">Fanny Chevalier</a>, <a href="https://loki.lille.inria.fr/~huot/">Stephane Huot</a> &amp; <a href="http://recherche.enac.fr/~letondal/">Catherine Letondal</a> 2015-2016. Maintained by <a href="https://cristal.univ-lille.fr/~casiez/">Gery Casiez</a></i></font></p>
 </div>
 
 </body></html>
-""" % (message_upload, checker_config['year'], mess_size, mess_extension, mess_duration, mess_resolution, mess_codec, end_message, res_size, res_extension, res_duration, res_resolution, res_codec, button, checker_config['contact'], checker_config['contact'], )
+""" % (message_upload, checker_config['year'], mess_size, mess_extension, mess_duration, mess_resolution, mess_codec, end_message, res_size, res_extension, res_duration, res_resolution, res_codec, button, checker_config['contact'], checker_config['contact'], ))
 
 
 
@@ -375,7 +375,7 @@ if fileitem.filename:
 
 
 else:
-    print """\
+    print("""\
 There has been an error while uploading your file. Please try again.
 <br>
 <form action=\"%s\"><input class=\"btn btn-primary\" type=\"submit\" value=\"Back to the Checker\"></form>
@@ -394,4 +394,4 @@ There has been an error while uploading your file. Please try again.
 </div>
 
 </body></html>
-""" % ("http://videochecker.afihm.org", checker_config['contact'], checker_config['contact'],)
+""" % ("http://videochecker.afihm.org", checker_config['contact'], checker_config['contact'],))

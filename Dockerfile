@@ -22,7 +22,7 @@ RUN apt-get update && apt-get install -y \
 	apache2 \
 	systemd \
 	apt-utils \
-	python \
+	python3 \
 	vim \
 	ffmpeg 
 
