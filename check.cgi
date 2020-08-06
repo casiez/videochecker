@@ -27,6 +27,7 @@ def read_checker_config():
     configparser = ConfigParser()
     try:
         configparser.read('videochecker.ini')
+        checker_config['confname'] = configparser.get(config, 'confname') 
         checker_config['codec'] = configparser.get(config, 'codec') 
         checker_config['width'] = configparser.get(config, 'width')
         checker_config['height'] = configparser.get(config, 'height')
