@@ -192,11 +192,11 @@ codec = ""
 notcheck = "<b><font color=#BBBBBB>  </font></b>"
 ok = "<b><font color=\"green\"> OK  </font></b>"
 if config == "videoshowcase":
-    button_back = "<form action=\"http://videochecker.afihm.org/videoshowcase.html\"><input class=\"btn btn-primary\" type=\"submit\" value=\"Back to the Checker\"></form>"
+    button_back = "<form action=\"https://videochecker.afihm.org/videoshowcase.html\"><input class=\"btn btn-primary\" type=\"submit\" value=\"Back to the Checker\"></form>"
 else:
-    button_back = "<form action=\"http://videochecker.afihm.org\"><input class=\"btn btn-primary\" type=\"submit\" value=\"Back to the Checker\"></form>"
+    button_back = "<form action=\"https://videochecker.afihm.org\"><input class=\"btn btn-primary\" type=\"submit\" value=\"Back to the Checker\"></form>"
 
-button_PCS = "<form action=\"http://precisionconference.com/~sigchi\"><input class=\"btn btn-primary\" type=\"submit\" value=\"Go to PCS\"></form>"
+button_PCS = "<form action=\"https://new.precisionconference.com/\"><input class=\"btn btn-primary\" type=\"submit\" value=\"Go to PCS\"></form>"
 button = button_back
 end_message = "<b><font color=#428BCA> Congratulations! Your video complies to our technical requirements.<br>You can now upload it on PCS. <ul></font></b>"
 
@@ -338,7 +338,7 @@ if fileitem.filename:
 <br>
 <br>
 
-<h2> CHI %s Technical requirements : Analysis report </h2>
+<h2> %s %s Technical requirements : Analysis report </h2>
 <ul>
 <li> %s </li>
 <li> %s </li>
@@ -357,7 +357,7 @@ if fileitem.filename:
 <br>
 <br>
 
-<i> If you have any question, please contact us at <a href="mailto:%s?Subject=CHI Video Checker">%s</a> </i>
+<i> If you have any question, please contact us at <a href="mailto:%s?Subject=Video Checker">%s</a> </i>
 
 <hr>
 <copyright> <a href="http://afihm.org/"> <img src="http://afihm.org/img/afihm.png" alt="AFIHM" height="30"> </a> </copyright>
@@ -367,7 +367,7 @@ if fileitem.filename:
 </div>
 
 </body></html>
-""" % (message_upload, checker_config['year'], mess_size, mess_extension, mess_duration, mess_resolution, mess_codec, end_message, res_size, res_extension, res_duration, res_resolution, res_codec, button, checker_config['contact'], checker_config['contact'], ))
+""" % (message_upload, checker_config['confname'], checker_config['year'], mess_size, mess_extension, mess_duration, mess_resolution, mess_codec, end_message, res_size, res_extension, res_duration, res_resolution, res_codec, button, checker_config['contact'], checker_config['contact'], ))
 
 
 
