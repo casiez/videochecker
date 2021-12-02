@@ -32,10 +32,11 @@ def read_checker_config():
         checker_config['width'] = configparser.get(config, 'width')
         checker_config['height'] = configparser.get(config, 'height')
         checker_config['duration'] = int(configparser.get(config, 'duration'))
-        checker_config['duration_tolerance'] = int(configparser.get(config, 'duration_tolerance'))
-        checker_config['extension'] = configparser.get(config, 'extension')
+        checker_config['duration_tolerance'] = int(configparser.get(config, 'duration_tolerance'))   
         checker_config['contact'] = configparser.get(config, 'contact')
         checker_config['year'] = configparser.get(config, 'year')
+        if configparser.has_option(config, 'extension'):
+            checker_config['extension'] = configparser.get(config, 'extension')
         if configparser.has_option(config, 'size'):
             checker_config['size'] = int(configparser.get(config, 'size'))
             checker_config['size_text'] = configparser.get(config, 'size_text')
@@ -151,6 +152,8 @@ def check_duration(filename):
 
 ## check extension
 def check_extension(filename):
+    if 'extension' not in checker_config:
+        return True
     if not checker_config['extension'] in filename:
         return False
     return True
@@ -246,10 +249,12 @@ if fileitem.filename:
            button = button_back      
 
        # Check Extension
-       if check_extension(fn):
+       if 'extension' in checker_config and check_extension(fn):
            mess_extension =   "video file must use the <b> MPEG-4 format (.mp4)</b> ........ " + ok
            res_extension = ""
-
+       elif 'extension' not in checker_config:
+           mess_extension =   "extension " + ok
+           res_extension = ""
        else:
            mess_extension =  "video file must use the <b> MPEG-4 format (.mp4)</b> ........ " +  "<span style=\"background-color: #FFA898\"><b><font color=#7A0000>Wrong extension</font></b></span>"
            res_extension = "<li><b><font color=\"red\">  Your video has the wrong extension (" + checker_config['extension'] + " required), and will be rejected. Please re-encode your video with the appropriate settings (MP4 with H.264), and check the re-encoded version again. </font></b></li>"
