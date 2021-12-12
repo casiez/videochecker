@@ -1,10 +1,10 @@
-FROM debian:buster-slim
+FROM debian:bullseye-slim
 
 ARG BUILD_DATE
 
 LABEL maintainer="Géry Casiez <gery.casiez@univ-lille.fr>" \
 	  description="Video checker" \
-	  version="0.9" \
+	  version="1.0" \
 	  org.label-schema.build-date=$BUILD_DATE
 
 # Apache ENVs

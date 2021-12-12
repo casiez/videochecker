@@ -28,9 +28,12 @@ def read_checker_config():
     try:
         configparser.read('videochecker.ini')
         checker_config['confname'] = configparser.get(config, 'confname') 
-        checker_config['codec'] = configparser.get(config, 'codec') 
-        checker_config['width'] = configparser.get(config, 'width')
-        checker_config['height'] = configparser.get(config, 'height')
+        if configparser.has_option(config, 'codec'):
+            checker_config['codec'] = configparser.get(config, 'codec') 
+        if configparser.has_option(config, 'width'):
+            checker_config['width'] = configparser.get(config, 'width')
+        if configparser.has_option(config, 'height'):
+            checker_config['height'] = configparser.get(config, 'height')
         checker_config['duration'] = int(configparser.get(config, 'duration'))
         checker_config['duration_tolerance'] = int(configparser.get(config, 'duration_tolerance'))   
         checker_config['contact'] = configparser.get(config, 'contact')
@@ -136,6 +139,8 @@ def check_dimensions(filename):
 ## check codec
 codec = ""
 def check_codec(filename):
+    if 'codec' not in checker_config:
+        return True
     c = get_codec(filename)
     if not checker_config['codec'] in c.decode('utf-8'):
         return False
@@ -195,6 +200,7 @@ codec = ""
  # set variables
 notcheck = "<b><font color=#BBBBBB>  </font></b>"
 ok = "<b><font color=\"green\"> OK  </font></b>"
+skipped = "<b><font color=\"green\"> skipped  </font></b>"
 if config == "videoshowcase":
     button_back = "<form action=\"https://videochecker.afihm.org/videoshowcase.html\"><input class=\"btn btn-primary\" type=\"submit\" value=\"Back to the Checker\"></form>"
 else:
@@ -217,11 +223,11 @@ if fileitem.filename:
    #message_upload = 'The file "' + fn + '" was uploaded successfully'
   
    if is_not_video_file('./uploads/' + fn):
-       mess_size = "<font color=#BBBBBB> video file size must not exceed <b>" + checker_config['size_text'] + "</b>  ............ NOT CHECKED </font>"
-       mess_extension = "<font color=#BBBBBB> video file must use the <b> MPEG-4 format (.mp4)</b> ..... NOT CHECKED  </font> "
-       mess_duration = "<font color=#BBBBBB> video duration must not exceed <b> " + str(checker_config['duration']) + " seconds </b> ........ NOT CHECKED </font>" 
-       mess_resolution = "<font color=#BBBBBB> video resolution must be at <b> " + str(checker_config['height']) + "p (" + str(checker_config['width']) + "x" + str(checker_config['height']) + ") </b> ...... NOT CHECKED </font>"
-       mess_codec = "<font color=#BBBBBB> video must use the <b> " + checker_config['codec']  + "</b> codec  ................. NOT CHECKED </font>"
+       # mess_size = "<font color=#BBBBBB> video file size must not exceed <b>" + checker_config['size_text'] + "</b>  ............ NOT CHECKED </font>"
+       # mess_extension = "<font color=#BBBBBB> video file must use the <b> MPEG-4 format (.mp4)</b> ..... NOT CHECKED  </font> "
+       # mess_duration = "<font color=#BBBBBB> video duration must not exceed <b> " + str(checker_config['duration']) + " seconds </b> ........ NOT CHECKED </font>" 
+       # mess_resolution = "<font color=#BBBBBB> video resolution must be at <b> " + str(checker_config['height']) + "p (" + str(checker_config['width']) + "x" + str(checker_config['height']) + ") </b> ...... NOT CHECKED </font>"
+       # mess_codec = "<font color=#BBBBBB> video must use the <b> " + checker_config['codec']  + "</b> codec  ................. NOT CHECKED </font>"
 
        end_message = "<b><font color=\"red\">  Video format not recognized. We were not able to analyze the file. <br> Please submit a video file that complies to the technical requirements and check again. </font></b><ul>"
         
@@ -240,7 +246,7 @@ if fileitem.filename:
            mess_size = "video file size must not exceed <b> " + checker_config['size_text'] + "</b> ............... " + ok
            res_size = ""
        elif 'size' not in checker_config:
-           mess_size = "size " + ok
+           mess_size = "size " + skipped
            res_size = ""
        else:
            mess_size = "video file size must not exceed <b> " + checker_config['size_text'] + "</b> ............... " +  "<span style=\"background-color: #FFA898\"><b><font color=#7A0000>File is too big</font></b></span>"
@@ -253,7 +259,7 @@ if fileitem.filename:
            mess_extension =   "video file must use the <b> MPEG-4 format (.mp4)</b> ........ " + ok
            res_extension = ""
        elif 'extension' not in checker_config:
-           mess_extension =   "extension " + ok
+           mess_extension =   "extension " + skipped
            res_extension = ""
        else:
            mess_extension =  "video file must use the <b> MPEG-4 format (.mp4)</b> ........ " +  "<span style=\"background-color: #FFA898\"><b><font color=#7A0000>Wrong extension</font></b></span>"
@@ -273,8 +279,12 @@ if fileitem.filename:
            end_message = "<b><font color=\"red\"> We identified some problems with your video:</font></b> <ul>"
            button = button_back
 
-       if check_dimensions('./uploads/' + fn):
+        # Check Resolution
+       if 'width' in checker_config and 'height' in checker_config and check_dimensions('./uploads/' + fn):
            mess_resolution = "video resolution must be <b>" + str(checker_config['height']) + "p (" + str(checker_config['width']) + "x" + str(checker_config['height']) + ")</b> ........." + ok
+           res_resolution = ""
+       elif 'width' not in checker_config and 'height' not in checker_config:
+           mess_resolution = "resolution " + skipped
            res_resolution = ""
        else:
            mess_resolution =  "video resolution must be at <b>" + str(checker_config['height']) + "p (" + str(checker_config['width']) + "x" + str(checker_config['height']) + ")</b> ......... " + "<span style=\"background-color: #FFA898\"><b><font color=#7A0000>Wrong resolution </font></b> </span>"
@@ -283,8 +293,11 @@ if fileitem.filename:
            button = button_back
 
        # Check Codec
-       if check_codec('./uploads/' + fn):
+       if 'codec' in checker_config and check_codec('./uploads/' + fn):
            mess_codec = "video should use the <b> " + checker_config['codec'] + "</b> codec ...................." + ok
+           res_codec = ""
+       elif 'codec' not in checker_config:
+           mess_codec =   "codec " + skipped
            res_codec = ""
        else:
            mess_codec = "video should use the <b>" + checker_config['codec'] + "</b> codec .................... " + "<span style=\"background-color: #FFA898\"><b><font color=#7A0000>Wrong codec </font></b></span>"
