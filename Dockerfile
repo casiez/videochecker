@@ -32,8 +32,8 @@ RUN apt-get update && apt-get install -y \
 
 # Copy files
 COPY dockerfiles/000-default.conf /etc/apache2/sites-available/
-COPY . /var/www/videochecker/
-RUN chown -R www-data:www-data /var/www/videochecker
+#COPY . /var/www/videochecker/
+#RUN chown -R www-data:www-data /var/www/videochecker
 
 RUN ln -s /etc/apache2/mods-available/cgi.load /etc/apache2/mods-enabled/
 
